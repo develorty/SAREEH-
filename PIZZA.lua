@@ -1,172 +1,171 @@
 
 
--- PIZZA LOAD | SILVER EDITION
--- Roblox Studio - LocalScript
 
-local Players = game:GetService("Players")
-local UIS = game:GetService("UserInputService")
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEX AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#f5f5f5;
+ font-family:Arial,sans-serif;min-height:100vh
+}
+header{
+ padding:20px;text-align:center;
+ border-bottom:1px solid #9c782e;
+ background:#111
+}
+.logo{font-size:29px;font-weight:bold;color:#d8ad4c}
+.sub{color:#999;font-size:12px;margin-top:7px}
+main{max-width:850px;margin:auto;padding:15px}
+#chat{
+ height:65vh;overflow-y:auto;padding:12px;
+ display:flex;flex-direction:column;gap:13px
+}
+.msg{
+ padding:13px 15px;border-radius:13px;
+ line-height:1.8;white-space:pre-wrap;
+ overflow-wrap:anywhere
+}
+.user{background:#292318;align-self:flex-start;max-width:90%}
+.ai{background:#171717;border:1px solid #51401f;align-self:stretch}
+#status{color:#c9a64c;font-size:12px;padding:5px}
+.controls{display:flex;gap:8px;margin-bottom:10px}
+select{
+ background:#171717;color:white;border:1px solid #76602d;
+ padding:11px;border-radius:9px;flex:1
+}
+form{display:flex;gap:8px}
+textarea{
+ flex:1;resize:none;min-height:55px;max-height:150px;
+ padding:14px;border-radius:12px;
+ border:1px solid #80652d;background:#151515;
+ color:white;font-size:15px;outline:none
+}
+button{
+ background:#c69b40;color:#111;border:0;
+ border-radius:10px;padding:12px 17px;
+ font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5}
+#clear{background:#292929;color:#ddd}
+footer{text-align:center;color:#777;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ NEX AI</div>
+ <div class="sub">ذكاء اصطناعي للمحادثة والإبداع والبرمجة</div>
+</header>
+<main>
+ <div class="controls">
+  <select id="mode">
+   <option value="general">مساعد شامل</option>
+   <option value="coding">مبرمج محترف</option>
+   <option value="writing">كاتب ومبدع</option>
+   <option value="study">شرح وتعليم</option>
+  </select>
+  <button id="clear" type="button">مسح</button>
+ </div>
+ <div id="chat">
+  <div class="msg ai">مرحباً بك في NEX AI ✦
+أنا مساعدك الذكي. اكتب سؤالك لنبدأ.</div>
+ </div>
+ <div id="status"></div>
+ <form id="form">
+  <textarea id="prompt" placeholder="اكتب رسالتك هنا..." required></textarea>
+  <button id="send">إرسال</button>
+ </form>
+</main>
+<footer>NEX AI · Powered by AI Models</footer>
+<script>
+const chat=document.getElementById("chat");
+const form=document.getElementById("form");
+const promptBox=document.getElementById("prompt");
+const statusBox=document.getElementById("status");
+const send=document.getElementById("send");
+const mode=document.getElementById("mode");
+let history=[];
 
-local player = Players.LocalPlayer
-local gui = Instance.new("ScreenGui")
-gui.Name = "PizzaLoad"
-gui.ResetOnSpawn = false
-gui.Parent = player:WaitForChild("PlayerGui")
+function addMessage(text,kind){
+ const el=document.createElement("div");
+ el.className="msg "+kind;
+ el.textContent=text;
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
+ return el;
+}
 
-local silver = Color3.fromRGB(185, 190, 200)
-local dark = Color3.fromRGB(25, 27, 32)
-local panel = Color3.fromRGB(39, 42, 49)
+document.getElementById("clear").onclick=()=>{
+ history=[];
+ chat.innerHTML="";
+ addMessage("بدأت محادثة جديدة ✦","ai");
+ statusBox.textContent="";
+};
 
-local main = Instance.new("Frame")
-main.Size = UDim2.fromOffset(330, 390)
-main.Position = UDim2.new(0.5, -165, 0.5, -195)
-main.BackgroundColor3 = dark
-main.Parent = gui
+form.onsubmit=async(e)=>{
+ e.preventDefault();
+ const question=promptBox.value.trim();
+ if(!question || send.disabled)return;
 
-Instance.new("UICorner", main).CornerRadius =
-    UDim.new(0, 14)
+ addMessage(question,"user");
+ history.push({role:"user",content:question});
+ promptBox.value="";
+ send.disabled=true;
+ statusBox.textContent="جاري التفكير...";
 
-local stroke = Instance.new("UIStroke")
-stroke.Color = silver
-stroke.Thickness = 1.5
-stroke.Parent = main
+ const answer=addMessage("...","ai");
 
-local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, -50, 0, 48)
-title.Position = UDim2.fromOffset(14, 4)
-title.BackgroundTransparency = 1
-title.Text = "PIZZA LOAD | SILVER"
-title.TextColor3 = silver
-title.TextSize = 20
-title.Font = Enum.Font.GothamBold
-title.Parent = main
+ const instructions={
+  general:"أنت مساعد ذكاء اصطناعي شامل. أجب بوضوح وصدق وباللغة التي يستخدمها الشخص.",
+  coding:"أنت مساعد برمجة خبير. قدم أكواداً كاملة واشرح طريقة تشغيلها.",
+  writing:"أنت مساعد متخصص في الكتابة والإبداع والتحرير.",
+  study:"أنت مدرس يشرح المواضيع بطريقة سهلة وخطوة بخطوة."
+ };
 
-local close = Instance.new("TextButton")
-close.Size = UDim2.fromOffset(35, 35)
-close.Position = UDim2.new(1, -43, 0, 9)
-close.Text = "×"
-close.TextSize = 25
-close.TextColor3 = silver
-close.BackgroundColor3 = panel
-close.Parent = main
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    messages:[
+     {role:"system",content:instructions[mode.value]},
+     ...history.slice(-20)
+    ]
+   })
+  });
 
-close.MouseButton1Click:Connect(function()
-    main.Visible = false
-end)
+  if(!response.ok){
+   throw new Error("خطأ في الاتصال: "+response.status);
+  }
 
-local tabs = {"Main", "Movement", "Animations", "Settings"}
-local selected = "Main"
+  const data=await response.json();
+  const result=data.reply;
 
-local content = Instance.new("Frame")
-content.Position = UDim2.fromOffset(12, 105)
-content.Size = UDim2.new(1, -24, 1, -118)
-content.BackgroundTransparency = 1
-content.Parent = main
+  if(!result)throw new Error("لم يصل رد من النموذج.");
 
-local tabBar = Instance.new("Frame")
-tabBar.Position = UDim2.fromOffset(10, 55)
-tabBar.Size = UDim2.new(1, -20, 0, 42)
-tabBar.BackgroundTransparency = 1
-tabBar.Parent = main
+  answer.textContent=result;
+  history.push({role:"assistant",content:result});
 
-local tabLayout = Instance.new("UIListLayout")
-tabLayout.FillDirection = Enum.FillDirection.Horizontal
-tabLayout.Padding = UDim.new(0, 5)
-tabLayout.Parent = tabBar
+ }catch(err){
+  answer.textContent="تعذر الاتصال بالذكاء الاصطناعي.\n"+err.message;
+  history.pop();
+ }finally{
+  send.disabled=false;
+  statusBox.textContent="";
+  promptBox.focus();
+ }
+};
 
-local function clearContent()
-    for _, v in ipairs(content:GetChildren()) do
-        v:Destroy()
-    end
-end
-
-local function addButton(name)
-    local button = Instance.new("TextButton")
-    button.Size = UDim2.new(1, 0, 0, 43)
-    button.BackgroundColor3 = panel
-    button.TextColor3 = silver
-    button.Text = name .. "  |  OFF"
-    button.TextSize = 15
-    button.Font = Enum.Font.GothamSemibold
-    button.Parent = content
-
-    Instance.new("UICorner", button).CornerRadius =
-        UDim.new(0, 8)
-
-    button.MouseButton1Click:Connect(function()
-        local active = button:GetAttribute("Active") or false
-        active = not active
-        button:SetAttribute("Active", active)
-        button.Text = name .. (active and "  |  ON" or "  |  OFF")
-    end)
-end
-
-local function showTab(tab)
-    selected = tab
-    clearContent()
-
-    local layout = Instance.new("UIListLayout")
-    layout.Padding = UDim.new(0, 7)
-    layout.Parent = content
-
-    local options = {
-        Main = {"Ragdoll", "Bang Face", "Bang Bang"},
-        Movement = {"Fly", "Speed", "Jump", "Noclip"},
-        Animations = {"Dance", "Funny Face", "Player Interaction"},
-        Settings = {"Premium", "Silver", "Free"}
-    }
-
-    for _, name in ipairs(options[tab]) do
-        addButton(name)
-    end
-end
-
-for _, tab in ipairs(tabs) do
-    local b = Instance.new("TextButton")
-    b.Size = UDim2.fromOffset(73, 38)
-    b.BackgroundColor3 = panel
-    b.TextColor3 = silver
-    b.Text = tab
-    b.TextSize = 11
-    b.Parent = tabBar
-
-    Instance.new("UICorner", b).CornerRadius =
-        UDim.new(0, 7)
-
-    b.MouseButton1Click:Connect(function()
-        showTab(tab)
-    end)
-end
-
--- Drag support
-local dragging, dragStart, startPos
-
-title.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1
-    or input.UserInputType == Enum.UserInputType.Touch then
-        dragging = true
-        dragStart = input.Position
-        startPos = main.Position
-    end
-end)
-
-UIS.InputChanged:Connect(function(input)
-    if dragging and (
-        input.UserInputType == Enum.UserInputType.MouseMovement
-        or input.UserInputType == Enum.UserInputType.Touch
-    ) then
-        local delta = input.Position - dragStart
-        main.Position = UDim2.new(
-            startPos.X.Scale, startPos.X.Offset + delta.X,
-            startPos.Y.Scale, startPos.Y.Offset + delta.Y
-        )
-    end
-end)
-
-UIS.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1
-    or input.UserInputType == Enum.UserInputType.Touch then
-        dragging = false
-    end
-end)
-
-showTab("Main")
+promptBox.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  form.requestSubmit();
+ }
+});
+</script>
+</body>
+</html>

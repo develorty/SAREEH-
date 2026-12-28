@@ -1,255 +1,169 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PIZZA KING</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEX AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px;background:#111;border-bottom:2px solid #c99a35}
-h1{color:#f4ce72;margin:0;font-size:32px}
-.subtitle{color:#bda66e}
-main{max-width:1000px;margin:auto;padding:16px}
-.card{background:#171717;border:1px solid #73521e;border-radius:14px;padding:18px;margin-bottom:16px}
-h2{color:#f4ce72;font-size:19px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0;background:#090909;color:white;border:1px solid #73521e;border-radius:8px}
-button{padding:11px 16px;background:linear-gradient(135deg,#f5d77e,#b98220);border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin:5px}
-button.danger{background:#702d2d;color:white}
-button.secondary{background:#292929;color:#f5d77e;border:1px solid #73521e}
-.user{padding:12px;border-bottom:1px solid #403019}
-.stat{color:#f5d77e;font-size:24px;font-weight:bold}
-.feature{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #302719}
-.feature input{width:auto}
-#chat{height:260px;overflow:auto;background:#090909;padding:12px;border-radius:9px}
-.msg{padding:10px;margin:8px 0;border-radius:10px;white-space:pre-wrap}
-.bot{background:#352a19;color:#ffe4a0}
-.human{background:#26313a}
-.row{display:flex;gap:8px;align-items:center}
-.row input{flex:1}
-small{color:#aaa}
+body{
+ margin:0;background:#090909;color:#f5f5f5;
+ font-family:Arial,sans-serif;min-height:100vh
+}
+header{
+ padding:20px;text-align:center;
+ border-bottom:1px solid #9c782e;
+ background:#111
+}
+.logo{font-size:29px;font-weight:bold;color:#d8ad4c}
+.sub{color:#999;font-size:12px;margin-top:7px}
+main{max-width:850px;margin:auto;padding:15px}
+#chat{
+ height:65vh;overflow-y:auto;padding:12px;
+ display:flex;flex-direction:column;gap:13px
+}
+.msg{
+ padding:13px 15px;border-radius:13px;
+ line-height:1.8;white-space:pre-wrap;
+ overflow-wrap:anywhere
+}
+.user{background:#292318;align-self:flex-start;max-width:90%}
+.ai{background:#171717;border:1px solid #51401f;align-self:stretch}
+#status{color:#c9a64c;font-size:12px;padding:5px}
+.controls{display:flex;gap:8px;margin-bottom:10px}
+select{
+ background:#171717;color:white;border:1px solid #76602d;
+ padding:11px;border-radius:9px;flex:1
+}
+form{display:flex;gap:8px}
+textarea{
+ flex:1;resize:none;min-height:55px;max-height:150px;
+ padding:14px;border-radius:12px;
+ border:1px solid #80652d;background:#151515;
+ color:white;font-size:15px;outline:none
+}
+button{
+ background:#c69b40;color:#111;border:0;
+ border-radius:10px;padding:12px 17px;
+ font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5}
+#clear{background:#292929;color:#ddd}
+footer{text-align:center;color:#777;font-size:11px;padding:15px}
 </style>
 </head>
 <body>
 <header>
-<h1>🍕 PIZZA KING</h1>
-<p class="subtitle">PREMIUM CONTROL CENTER</p>
+ <div class="logo">✦ NEX AI</div>
+ <div class="sub">ذكاء اصطناعي للمحادثة والإبداع والبرمجة</div>
 </header>
 <main>
-
-<section class="card">
-<h2>👑 OWNER PANEL</h2>
-<input value="Witeeal" readonly>
-<p>OWNER ACCOUNT</p>
-</section>
-
-<section class="card">
-<h2>➕ ADD USER</h2>
-<input id="username" placeholder="Username">
-<select id="rank">
-<option>SILVER USER</option>
-<option>PREMIUM</option>
-<option>PREMIUM ADMIN</option>
-<option>OWNER ASSISTANT</option>
-</select>
-<button onclick="addUser()">ADD USER</button>
-</section>
-
-<section class="card">
-<h2>🎛️ PIZZA FEATURES CONTROL</h2>
-<div id="features"></div>
-<button onclick="saveFeatures()">SAVE SETTINGS</button>
-</section>
-
-<section class="card">
-<h2>👥 USER MANAGEMENT</h2>
-<div id="users"></div>
-</section>
-
-<section class="card">
-<h2>📊 STATISTICS</h2>
-<p id="stats"></p>
-</section>
-
-<section class="card">
-<h2>🤖 PIZZA AI SUPPORT</h2>
-<p>مساعد الدعم الآلي متاح للرد على المستخدمين.</p>
-<div id="chat">
-<div class="msg bot">مرحباً بك في PIZZA KING 🍕
-أنا مساعد الدعم. كيف أقدر أساعدك؟</div>
-</div>
-<div class="row">
-<input id="chatInput" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendMessage()">
-<button onclick="sendMessage()">إرسال</button>
-</div>
-<small>المساعد الحالي يرد على الأسئلة الشائعة. الذكاء الاصطناعي المباشر يحتاج API وخادماً آمناً.</small>
-</section>
-
+ <div class="controls">
+  <select id="mode">
+   <option value="general">مساعد شامل</option>
+   <option value="coding">مبرمج محترف</option>
+   <option value="writing">كاتب ومبدع</option>
+   <option value="study">شرح وتعليم</option>
+  </select>
+  <button id="clear" type="button">مسح</button>
+ </div>
+ <div id="chat">
+  <div class="msg ai">مرحباً بك في NEX AI ✦
+أنا مساعدك الذكي. اكتب سؤالك لنبدأ.</div>
+ </div>
+ <div id="status"></div>
+ <form id="form">
+  <textarea id="prompt" placeholder="اكتب رسالتك هنا..." required></textarea>
+  <button id="send">إرسال</button>
+ </form>
 </main>
-
+<footer>NEX AI · Powered by AI Models</footer>
 <script>
-const OWNER="Witeeal";
+const chat=document.getElementById("chat");
+const form=document.getElementById("form");
+const promptBox=document.getElementById("prompt");
+const statusBox=document.getElementById("status");
+const send=document.getElementById("send");
+const mode=document.getElementById("mode");
+let history=[];
 
-let users=JSON.parse(
-localStorage.getItem("pizza_users")||"[]"
-);
+function addMessage(text,kind){
+ const el=document.createElement("div");
+ el.className="msg "+kind;
+ el.textContent=text;
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
+ return el;
+}
 
-const featureNames=[
-["support","الدعم الآلي"],
-["silver","SILVER FEATURES"],
-["premium","PREMIUM FEATURES"],
-["emotes","الإيماءات التجميلية"],
-["announcements","الإعلانات"],
-["userManagement","إدارة المستخدمين"]
-];
-
-let features=JSON.parse(
-localStorage.getItem("pizza_features")||"null"
-);
-
-if(!features){
-features={
-support:true,
-silver:true,
-premium:true,
-emotes:true,
-announcements:true,
-userManagement:true
+document.getElementById("clear").onclick=()=>{
+ history=[];
+ chat.innerHTML="";
+ addMessage("بدأت محادثة جديدة ✦","ai");
+ statusBox.textContent="";
 };
-}
 
-function save(){
-localStorage.setItem("pizza_users",JSON.stringify(users));
-render();
-}
+form.onsubmit=async(e)=>{
+ e.preventDefault();
+ const question=promptBox.value.trim();
+ if(!question || send.disabled)return;
 
-function addUser(){
-let name=document.getElementById("username").value.trim();
-let rank=document.getElementById("rank").value;
+ addMessage(question,"user");
+ history.push({role:"user",content:question});
+ promptBox.value="";
+ send.disabled=true;
+ statusBox.textContent="جاري التفكير...";
 
-if(!name)return alert("اكتب اسم المستخدم");
-if(name.toLowerCase()===OWNER.toLowerCase())
-return alert("هذا حساب المالك");
+ const answer=addMessage("...","ai");
 
-if(users.some(u=>u.name.toLowerCase()===name.toLowerCase()))
-return alert("المستخدم موجود");
+ const instructions={
+  general:"أنت مساعد ذكاء اصطناعي شامل. أجب بوضوح وصدق وباللغة التي يستخدمها الشخص.",
+  coding:"أنت مساعد برمجة خبير. قدم أكواداً كاملة واشرح طريقة تشغيلها.",
+  writing:"أنت مساعد متخصص في الكتابة والإبداع والتحرير.",
+  study:"أنت مدرس يشرح المواضيع بطريقة سهلة وخطوة بخطوة."
+ };
 
-users.push({name,rank});
-document.getElementById("username").value="";
-save();
-}
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    messages:[
+     {role:"system",content:instructions[mode.value]},
+     ...history.slice(-20)
+    ]
+   })
+  });
 
-function changeRank(i,value){
-users[i].rank=value;
-save();
-}
+  if(!response.ok){
+   throw new Error("خطأ في الاتصال: "+response.status);
+  }
 
-function removeUser(i){
-if(confirm("هل تريد حذف المستخدم؟")){
-users.splice(i,1);
-save();
-}
-}
+  const data=await response.json();
+  const result=data.reply;
 
-function renderFeatures(){
-document.getElementById("features").innerHTML=
-featureNames.map(([key,name])=>`
-<label class="feature">
-<input type="checkbox" id="f_${key}"
-${features[key]?"checked":""}>
-${name}
-</label>
-`).join("");
-}
+  if(!result)throw new Error("لم يصل رد من النموذج.");
 
-function saveFeatures(){
-featureNames.forEach(([key])=>{
-features[key]=document.getElementById("f_"+key).checked;
+  answer.textContent=result;
+  history.push({role:"assistant",content:result});
+
+ }catch(err){
+  answer.textContent="تعذر الاتصال بالذكاء الاصطناعي.\n"+err.message;
+  history.pop();
+ }finally{
+  send.disabled=false;
+  statusBox.textContent="";
+  promptBox.focus();
+ }
+};
+
+promptBox.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  form.requestSubmit();
+ }
 });
-
-localStorage.setItem(
-"pizza_features",JSON.stringify(features)
-);
-alert("تم حفظ الإعدادات");
-}
-
-function render(){
-document.getElementById("users").innerHTML=
-users.map((u,i)=>`
-<div class="user">
-<b>${escapeHTML(u.name)}</b>
-<select onchange="changeRank(${i},this.value)">
-${["SILVER USER","PREMIUM","PREMIUM ADMIN","OWNER ASSISTANT"]
-.map(r=>`<option ${u.rank===r?"selected":""}>${r}</option>`)
-.join("")}
-</select>
-<button class="danger" onclick="removeUser(${i})">DELETE</button>
-</div>
-`).join("")||"<small>لا يوجد مستخدمون</small>";
-
-document.getElementById("stats").textContent=
-"Total: "+(users.length+1)+
-" | Premium: "+users.filter(u=>u.rank==="PREMIUM").length+
-" | Admin: "+users.filter(u=>u.rank.includes("ADMIN")).length;
-}
-
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function addMessage(text,type){
-let div=document.createElement("div");
-div.className="msg "+type;
-div.textContent=text;
-let chat=document.getElementById("chat");
-chat.appendChild(div);
-chat.scrollTop=chat.scrollHeight;
-}
-
-function getReply(q){
-q=q.toLowerCase();
-
-if(/مرحبا|هلا|السلام|hello/.test(q))
-return "أهلاً بك في PIZZA KING 🍕";
-
-if(/premium|بريميوم|رتبة|ترقية/.test(q))
-return "رتبنا هي SILVER USER و PREMIUM و PREMIUM ADMIN و OWNER ASSISTANT.";
-
-if(/دعم|مساعدة|مشكلة/.test(q))
-return "حياك في دعم PIZZA. اشرح المشكلة بدون إرسال كلمات مرور أو رموز سرية.";
-
-if(/حساب|تسجيل|دخول/.test(q))
-return "نظام تسجيل الدخول الموثّق يحتاج ربط خادم وقاعدة بيانات.";
-
-if(/روبلوكس|roblox|ماب|سكربت/.test(q))
-return "PIZZA يدير مزايا الموقع وتجارب Roblox التي تملكها أو لديك إذن بإدارتها.";
-
-if(/مالك|owner|witeeal/.test(q))
-return "اسم OWNER المعروض في النظام هو Witeeal.";
-
-return "وصل سؤالك! وضّح لي المشكلة أكثر وسأحاول مساعدتك.";
-}
-
-function sendMessage(){
-let input=document.getElementById("chatInput");
-let q=input.value.trim();
-if(!q)return;
-
-addMessage(q,"human");
-input.value="";
-
-setTimeout(()=>{
-addMessage(getReply(q),"bot");
-},300);
-}
-
-renderFeatures();
-render();
 </script>
 </body>
 </html>
